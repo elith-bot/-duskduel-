@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: duskduel
+    runtime: python
+    region: frankfurt
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --worker-class eventlet -w 1 --bind 0.0.0.0:$PORT app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DUSK_HTTPS
+        value: "1"
